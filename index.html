@@ -5,132 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Standby – Hold the Castle: 28 nights without power</title>
 <meta name="description" content="Hold your castle for 28 nights without power: walk through your home room by room with Ylva, close the gaps, and get plain guidance for water, warmth, food, health and communication. Works offline.">
-<meta name="theme-color" content="#111a2c">
+<meta name="theme-color" content="#111827">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/favicon-64.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Standby">
-<style>
-/* Dark by default: saves battery on most phones. Printing switches to black on white. */
-:root{--bg:#111a2c;--card:#1b263b;--ink:#f3eee4;--soft:#bcc3cf;--line:#34425e;--accent:#f3b04a;--accent-ink:#1a1200;
-  --red:#ff8a7a;--amber:#f5c451;--green:#7dd8a4;--r:16px;color-scheme:dark}
-*{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--ink)}
-body{font:18px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
-.wrap{max-width:680px;margin:0 auto;padding:10px 16px 48px}
-header{display:flex;align-items:center;gap:10px;padding:6px 0 8px}
-header img{width:42px;height:42px;border-radius:11px}
-header .name{flex:1;font-weight:700;font-size:1.2em;color:var(--ink);text-decoration:none;min-height:48px;display:flex;align-items:center}
-.langs{display:flex;gap:4px}
-button,.btn{min-height:48px;min-width:48px;padding:8px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
-.langs button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
-:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-h1{font-size:1.45em;line-height:1.25;margin:8px 0 6px}
-h2{font-size:1.12em;margin:22px 0 6px;color:var(--accent)}
-.lead{color:var(--soft);margin:0 0 14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;margin:12px 0}
-.card h2{margin-top:2px}.card ul{margin:0;padding-left:1.15em}.card li{margin:.35em 0}
-.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
-.tile{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;min-height:96px;color:var(--ink);text-decoration:none;display:flex;flex-direction:column;gap:4px;min-width:0;overflow-wrap:anywhere;hyphens:auto}
-.tile .i{font-size:1.6em;line-height:1}.tile b{font-size:1em}.tile span{color:var(--soft);font-size:.85em;line-height:1.35}
-.tile.big{grid-column:1/-1;border:2px solid var(--accent)}
-.back{margin:6px 0}
-.src{color:var(--soft);font-size:.85em}.src ul{padding-left:1.1em;margin:.3em 0}
-fieldset{border:1px solid var(--line);border-radius:12px;background:var(--card);margin:10px 0;padding:10px 14px 12px}
-legend{font-weight:600;padding:0 4px}
-.hint{color:var(--soft);font-size:.9em;margin:2px 0 6px}
-label.opt{display:flex;align-items:center;gap:10px;min-height:46px;cursor:pointer}
-input[type=radio]{width:22px;height:22px;accent-color:var(--accent);flex:none}
-input[type=number],input[type=text],textarea{font:inherit;min-height:48px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
-input[type=number]{width:7em}
-textarea{min-height:96px}
-.field{margin:10px 0}.field label{display:block;font-weight:600;margin-bottom:4px}
-.row{display:flex;gap:14px;flex-wrap:wrap}
-.sum{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}
-.chip{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:.9em}
-.gap{border-left:6px solid var(--line);background:var(--card);border-radius:12px;padding:10px 14px;margin:8px 0}
-.gap.r{border-color:var(--red)}.gap.a{border-color:var(--amber)}.gap.g{border-color:var(--green)}
-.tag{font-weight:700;font-size:.82em;letter-spacing:.03em}
-.r .tag{color:var(--red)}.a .tag{color:var(--amber)}.g .tag{color:var(--green)}
-.gap p{margin:4px 0}.gap a{color:var(--accent)}
-table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}td.n{text-align:right;white-space:nowrap;font-weight:700}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
-details summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:600}
-footer{color:var(--soft);font-size:.85em;margin-top:28px}footer a{color:var(--accent)}
-.note{border:1px dashed var(--line);border-radius:12px;padding:10px 14px;color:var(--soft);font-size:.9em}
-.caps{list-style:none;padding:0;margin:8px 0 16px}.caps li{display:flex;gap:10px;padding:8px 12px;margin:6px 0;border-radius:10px;background:var(--card);border-left:5px solid var(--line)}
-.caps li.y{border-color:var(--green)}.caps li.n{border-color:var(--red)}.caps li>span:first-child{font-weight:800}.caps li.y>span:first-child{color:var(--green)}.caps li.n>span:first-child{color:var(--red)}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.shop h2{margin-top:0}.open{font-weight:700}.open.y{color:var(--green)}.open.n{color:var(--amber)}
-/* chains, plan, to-dos */
-.chains{display:grid;gap:6px;margin:12px 0 4px}
-.chain{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(5.5em,auto);align-items:center;gap:10px;color:var(--ink);text-decoration:none;min-height:40px}
-.chain .cn{font-weight:600;overflow-wrap:break-word;hyphens:auto}.chain .cl{color:var(--soft);font-size:.85em}
-.bars{display:inline-grid;grid-template-columns:repeat(3,22px);gap:3px}.bars i{height:12px;border-radius:3px;background:var(--line)}
-.bars.l1 i:nth-child(-n+1),.bars.l2 i:nth-child(-n+2),.bars.l3 i{background:var(--green)}
-.bars.l1 i:first-child{background:var(--amber)}
-.need{padding:10px 14px}.need .hint{margin:4px 0 0}
-.verdict{border-width:6px}
-.todos{list-style:none;padding:0;margin:8px 0}
-.todo{border-left:6px solid var(--line);background:var(--card);border-radius:12px;margin:8px 0}
-.todo.r{border-color:var(--red)}.todo.a{border-color:var(--amber)}
-.todo label{display:flex;gap:12px;align-items:flex-start;padding:10px 14px;cursor:pointer}
-.todo input{width:24px;height:24px;margin-top:3px;flex:none;accent-color:var(--green)}
-.todo .tt{display:block;margin-top:2px}.todo.done{opacity:.6}.todo.done .tt{text-decoration:line-through}
-.print-only{display:none}
-/* castle quest */
-.hero{position:relative;margin:4px -16px 0;overflow:hidden}
-.hero img{display:block;width:100%;height:auto;aspect-ratio:1280/714;object-fit:cover}
-.hero .ht{position:absolute;left:0;right:0;top:0;padding:14px 18px 40px;background:linear-gradient(#0b1220ee,#0b122000)}
-.hero h1{margin:0;font-size:1.9em;letter-spacing:.01em;text-shadow:0 2px 6px #000}
-.hero p{margin:2px 0 0;color:var(--accent);font-weight:700;text-shadow:0 1px 4px #000}
-.meter{background:var(--card);border:2px solid var(--accent);border-radius:var(--r);padding:14px 16px;margin:14px 0}
-.meter .big{font-size:2.4em;font-weight:800;line-height:1;color:var(--accent)}
-.meter .big small{font-size:.42em;color:var(--soft);font-weight:600}
-.moons{display:grid;grid-template-columns:repeat(14,1fr);gap:3px;margin:10px 0 6px}
-.moons i{height:12px;border-radius:3px;background:var(--line)}.moons i.on{background:var(--accent)}
-.mapbox{position:relative;max-width:520px;margin:8px auto;border-radius:var(--r);overflow:hidden;border:1px solid var(--line)}
-.mapbox img{display:block;width:100%;height:auto}
-.hot{position:absolute;display:flex;align-items:flex-end;justify-content:flex-start;padding:3px;border-radius:8px;text-decoration:none;border:2px solid transparent}
-.hot:hover,.hot:focus-visible{border-color:var(--accent);background:#f3b04a22}
-.hot span{font-size:13px;line-height:1.15;font-weight:700;padding:2px 6px;border-radius:6px;background:#0b1220d9;color:var(--ink);border-left:5px solid #8a93a3}
-.st-r{--st:var(--red)}.st-a{--st:var(--amber)}.st-g{--st:var(--green)}.st-u{--st:#8a93a3}
-.hot.st-r span,.hot.st-a span,.hot.st-g span{border-left-color:var(--st)}
-.rooms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
-.room{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--st);border-radius:12px;padding:8px 10px;min-height:64px;color:var(--ink);text-decoration:none;min-width:0}
-.room b{display:block;font-size:.95em;line-height:1.2;overflow-wrap:break-word;hyphens:auto}.room small{color:var(--soft)}
-.room .i{font-size:1.4em}
-.badge{display:inline-block;font-weight:800;font-size:.8em;letter-spacing:.03em;padding:2px 10px;border-radius:999px;background:var(--st);color:#10141c}
-.who{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;margin:12px 0}
-.who img{width:96px;height:96px;object-fit:contain;flex:none;background:#f6efe2;border-radius:12px}
-.who p{margin:2px 0}
-.roomimg{width:100%;height:auto;border-radius:var(--r);display:block;margin:8px 0;border:1px solid var(--line)}
-.crew{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.crew figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:10px;text-align:center}
-.crew img{width:100%;height:170px;object-fit:contain;background:#f6efe2;border-radius:10px}
-.crew figcaption{text-align:left;font-size:.9em;color:var(--soft)}.crew figcaption b{color:var(--ink);display:block;font-size:1.05em}
-.wide{grid-column:1/-1}.wide img{height:auto;object-fit:cover}
-.qroom{display:flex;gap:10px;align-items:center;margin:26px 0 4px}.qroom img{width:84px;height:56px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
-.qroom h2{margin:0}
-.knock{text-align:center}.knock img{width:160px;height:160px;object-fit:contain;background:#f6efe2;border-radius:14px}
-@media (prefers-reduced-motion:no-preference){.knock img{animation:pop .35s ease-out}@keyframes pop{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-@media print{
-  :root{--bg:#fff;--card:#fff;--ink:#000;--soft:#333;--line:#999;--accent:#000;color-scheme:light}
-  body{font-size:12pt}header,.langs,.back,.actions,footer,.noprint,nav.tiles,.hero,.mapbox,.who,.knock,.roomimg,.qroom img{display:none!important}
-  .card,.gap{break-inside:avoid}.print-only{display:block}section.sec{break-before:page}section.sec:first-of-type{break-before:auto}
-}
-</style>
+<link rel="preload" href="fonts/fraunces-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>try{if(JSON.parse(localStorage.getItem("standby-v1")||"{}").theme==="day")document.documentElement.dataset.theme="day"}catch(e){}</script>
 </head>
 <body>
 <div class="wrap">
-  <header>
-    <img src="icons/icon-192.png" alt="">
+  <header class="masthead">
+    <img class="mark" src="icons/icon-192.png" alt="">
     <a class="name" href="#">Standby</a>
+    <button type="button" class="iconbtn" id="themeBtn"></button>
     <div class="langs" role="group" aria-label="Language">
       <button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="de" lang="de">DE</button>
     </div>
@@ -141,7 +32,9 @@ footer{color:var(--soft);font-size:.85em;margin-top:28px}footer a{color:var(--ac
     <p><a href="https://github.com/michaelwartmann/standby" id="f2"></a> · <a href="../" id="f3"></a></p>
   </footer>
 </div>
+<nav class="tabs" id="tabs" aria-label="Main"></nav>
 
+<script src="icons.js"></script>
 <script src="content.js"></script>
 <script src="quest.js"></script>
 <script src="plan.js"></script>
@@ -173,6 +66,7 @@ const UI = {
     saved: "Saved on this phone.", reset: "Clear answers", resetSure: "Tap again: clear all answers and ticks", resetDone: "Cleared. Start again.",
     cardTitle: "Our communication card",
     open: "Open",
+    tabHome: "Castle", tabWalk: "Walk", tabPlan: "Plan", tabErr: "Errands", toDay: "Switch to day mode", toNight: "Switch to night mode",
   },
   de: {
     tagline: "4 Wochen ohne Strom. Was du brauchst, was zu tun ist, klar und einfach.",
@@ -198,6 +92,7 @@ const UI = {
     saved: "Auf diesem Handy gespeichert.", reset: "Antworten löschen", resetSure: "Nochmal tippen: alle Antworten und Häkchen löschen", resetDone: "Gelöscht. Neu anfangen.",
     cardTitle: "Unsere Kommunikationskarte",
     open: "Öffnen",
+    tabHome: "Burg", tabWalk: "Rundgang", tabPlan: "Plan", tabErr: "Besorgen", toDay: "Zum Tagmodus wechseln", toNight: "Zum Nachtmodus wechseln",
   }
 };
 
@@ -257,8 +152,8 @@ function otherStock(people, days) {
 
 /* ---------- views ---------- */
 const app = document.getElementById("app");
-const backBtn = () => `<p class="back"><a class="btn" href="#">${t("back")}</a></p>`;
-const tile = (href, icon, title, sub, big) => `<a class="tile${big ? " big" : ""}" href="${href}"><span class="i" aria-hidden="true">${icon}</span><b>${esc(title)}</b><span>${esc(sub)}</span></a>`;
+const backBtn = () => `<p class="back"><a class="btn" href="#">${ico("back")}${esc(t("back").replace(/^←\s*/, ""))}</a></p>`;
+const tile = (href, icon, title, sub, tone) => `<a class="row-link" href="${href}"><span class="badge2${tone ? " " + tone : ""}">${ico(icon)}</span><span><b>${esc(title)}</b><span class="sub">${esc(sub)}</span></span>${ico("chev")}</a>`;
 
 /* ---------- castle: status and nights ---------- */
 const answered = id => store.ans[id] !== undefined && store.ans[id] !== "" && !(Array.isArray(store.ans[id]) && !store.ans[id].length);
@@ -284,11 +179,11 @@ function weakestRoom(list) {
 function meterHTML(list) {
   const nt = nights(), w = weakestRoom(list), ready = ROOMS.filter(r => roomStatus(r.id, list) === "g").length;
   const ver = verdictHTML();
-  if (!nt) return ver + `<div class="meter"><p style="margin:0 0 10px">${esc(t("unknown"))}</p><a class="btn primary" href="#check">${esc(t("walk"))} →</a></div>`;
+  if (!nt) return ver + `<div class="meter empty"><p>${esc(t("unknown"))}</p><a class="btn primary" href="#check">${ico("castle")}${esc(t("walk"))}${ico("arrow")}</a></div>`;
   let h = ver + `<div class="meter" role="status"><div>${esc(t("holds"))}</div><div class="big">${nt.n} <small>${esc(t("nights"))} ${esc(t("of"))}</small></div>
     <div class="moons" aria-hidden="true">${Array.from({ length: 28 }, (_, k) => `<i class="${k < nt.n ? "on" : ""}"></i>`).join("")}</div>
     <p class="hint">${ready} / ${ROOMS.length} ${esc(t("roomsReady"))}. ${esc(t("estimate"))}</p>` + chainsHTML();
-  if (w) h += `<p style="margin:8px 0">${esc(t("weakest"))} <b>${ROOM[w].icon} ${esc(L(ROOM[w].t))}</b></p><a class="btn primary" href="#room/${w}">${esc(t("fixNext"))} →</a>`;
+  if (w) h += `<p class="weak">${ico(w)}<span>${esc(t("weakest"))} <b>${esc(L(ROOM[w].t))}</b></span></p><a class="btn primary" href="#room/${w}">${esc(t("fixNext"))}${ico("arrow")}</a>`;
   else h += `<p>${esc(t("allReady"))}</p>`;
   return h + `</div>`;
 }
@@ -303,25 +198,24 @@ function mapHTML(list) {
 }
 function roomsListHTML(list) {
   return `<nav class="rooms" aria-label="${esc(t("roomsH"))}">${ROOMS.map(r => { const st = roomStatus(r.id, list);
-    return `<a class="room st-${st}" href="#room/${r.id}"><span class="i" aria-hidden="true">${r.icon}</span><span><b>${esc(L(r.t))}</b><small>${esc(stLabel(st))}</small></span></a>`; }).join("")}</nav>`;
+    return `<a class="room st-${st}" href="#room/${r.id}"><span class="i">${ico(r.id)}</span><span><b>${esc(L(r.t))}</b><small>${esc(stLabel(st))}</small></span></a>`; }).join("")}</nav>`;
 }
 function viewHome() {
   const list = gaps(store.ans);
-  let h = `<div class="hero">${img("poster", "Ylva and her dog Brumm on the battlements of her tower at dusk, lantern raised")}<div class="ht"><h1>${esc(t("hero"))}</h1><p>${esc(t("heroSub"))}</p></div></div>`;
-  h += `<p class="lead" style="margin-top:12px">${esc(t("intro"))}</p><p class="hint">${esc(t("homeIntro"))}</p>`;
-  h += meterHTML(list);
+  let h = `<div class="hero">${img("poster", "Ylva and her dog Brumm on the battlements of her tower at dusk, lantern raised")}<div class="ht"><h1>${esc(t("hero"))}</h1><p>${esc(t("heroSub"))}</p></div><a class="btn cta" href="#check">${ico("castle")}${esc(t("walk"))}${ico("arrow")}</a></div>`;
+  h += `<p class="intro">${esc(t("intro"))}</p><p class="hint">${esc(t("homeIntro"))}</p>`;
+  if (nights()) h += meterHTML(list);
   h += `<h2>${esc(t("mapH"))}</h2><p class="hint">${esc(t("mapHint"))}</p>` + mapHTML(list) + roomsListHTML(list);
-  h += `<div class="card" id="knock"><h2>🌙 ${esc(t("tonight"))}</h2><div id="knockOut" aria-live="polite"></div><div class="actions"><button type="button" class="primary" id="knockBtn">${esc(t("tonightBtn"))}</button></div></div>`;
-  h += `<h2>${esc(t("more"))}</h2><nav class="tiles" aria-label="${esc(t("more"))}">`;
-  h += tile("#check", "🏰", t("walk"), t("walkSub"), true);
-  h += tile("#plan", "📜", t("planH"), t("planSub"));
-  h += tile("#errands", "🛒", t("errH"), t("errSub"));
-  h += tile("#now", SEC.now.icon, t("now"), t("nowSub"));
-  h += tile("#ready", "🧮", t("ready"), t("readySub"));
-  h += tile("#card", "🗒", t("card"), t("cardSub"));
-  h += tile("#crew", "🐺", t("crew"), t("crewSub"));
-  h += tile("#all", "🖨", t("all"), t("allSub"));
-  h += `</nav><details class="card"><summary>${esc(t("install"))}</summary><p>${esc(t("inst1"))}</p><p>${esc(t("inst2"))}</p><p>${esc(t("inst3"))}</p></details>`;
+  h += `<div class="card knockcard" id="knock"><h2>${ico("moon")} ${esc(t("tonight"))}</h2><div id="knockOut" aria-live="polite"></div><div class="actions"><button type="button" class="primary" id="knockBtn">${esc(t("tonightBtn"))}</button></div></div>`;
+  h += `<h2>${esc(t("more"))}</h2><nav class="links" aria-label="${esc(t("more"))}">`;
+  h += tile("#now", "timer", t("now"), t("nowSub"), "ember");
+  h += tile("#plan", "scroll", t("planH"), t("planSub"));
+  h += tile("#errands", "cart", t("errH"), t("errSub"));
+  h += tile("#ready", "calc", t("ready"), t("readySub"), "steam");
+  h += tile("#card", "card", t("card"), t("cardSub"), "steam");
+  h += tile("#crew", "paw", t("crew"), t("crewSub"));
+  h += tile("#all", "print", t("all"), t("allSub"));
+  h += `</nav><details class="card"><summary>${ico("phone")} ${esc(t("install"))}</summary><p>${esc(t("inst1"))}</p><p>${esc(t("inst2"))}</p><p>${esc(t("inst3"))}</p></details>`;
   return h;
 }
 let night = 0;
@@ -335,21 +229,21 @@ function knock() {
 }
 function viewRoom(id) {
   const r = ROOM[id], list = gaps(store.ans), st = roomStatus(id, list), idx = ROOMS.indexOf(r);
-  let h = `<h1><span aria-hidden="true">${r.icon}</span> ${esc(L(r.t))}</h1><p class="lead">${esc(L(r.lead))}</p>`;
+  let h = `<h1>${ico(r.id)} ${esc(L(r.t))}</h1><p class="lead">${esc(L(r.lead))}</p>`;
   h += img("room-" + id, L(r.t), "roomimg");
   h += `<p id="rstatus"><span class="badge st-${st}">${esc(stLabel(st))}</span></p><div id="rwho">${whoHTML(r, st)}</div><div id="rneed">${needHTML(id)}</div>`;
   h += `<h2>${esc(t("checkRoom"))}</h2><form id="qform">${ROOM_Q[id].map(qField).join("")}</form>`;
   h += `<h2>${esc(t("roomGaps"))}</h2><div id="rgaps" aria-live="polite">${roomGapsHTML(id, list)}</div>`;
-  h += `<h2>${esc(t("knowH"))}</h2>` + [...new Set(r.sec)].map((sid, k) => `<details class="card"${k ? "" : " open"}><summary>${SEC[sid].icon} ${esc(L(SEC[sid].t))}</summary>${SEC[sid].parts.map(p => `<h2>${esc(L(p.h))}</h2><ul>${(p.li[lang] || p.li.en).map(x => `<li>${esc(x)}</li>`).join("")}</ul>`).join("")}<p class="src">${t("sources")}: ${SEC[sid].src.map(esc).join(" · ")}</p></details>`).join("");
-  h += `<div class="actions">`;
-  if (idx < ROOMS.length - 1) h += `<a class="btn primary" href="#room/${ROOMS[idx + 1].id}">${esc(t("nextRoom"))} ${ROOMS[idx + 1].icon} ${esc(L(ROOMS[idx + 1].t))} ↑</a>`;
-  if (idx > 0) h += `<a class="btn" href="#room/${ROOMS[idx - 1].id}">${esc(t("prevRoom"))} ${esc(L(ROOMS[idx - 1].t))} ↓</a>`;
-  return h + `</div>`;
+  h += `<h2>${esc(t("knowH"))}</h2>` + [...new Set(r.sec)].map((sid, k) => `<details class="card"${k ? "" : " open"}><summary>${ico(sid)} ${esc(L(SEC[sid].t))}</summary>${SEC[sid].parts.map(p => `<h2>${esc(L(p.h))}</h2><ul>${(p.li[lang] || p.li.en).map(x => `<li>${esc(x)}</li>`).join("")}</ul>`).join("")}<p class="src">${t("sources")}: ${SEC[sid].src.map(esc).join(" · ")}</p></details>`).join("");
+  h += `<nav class="roomnav" aria-label="${esc(t("roomsH"))}">`;
+  if (idx < ROOMS.length - 1) h += `<a class="btn primary" href="#room/${ROOMS[idx + 1].id}">${ico(ROOMS[idx + 1].id)}<span>${esc(t("nextRoom"))} ${esc(L(ROOMS[idx + 1].t))}</span>${ico("up")}</a>`;
+  if (idx > 0) h += `<a class="btn" href="#room/${ROOMS[idx - 1].id}">${ico(ROOMS[idx - 1].id)}<span>${esc(t("prevRoom"))} ${esc(L(ROOMS[idx - 1].t))}</span>${ico("down")}</a>`;
+  return h + `</nav>`;
 }
 function needHTML(id) {
   const A = assess(store.ans);
   return NEEDS.filter(nd => nd.room === id).map(nd => { const l = A.lv[nd.id];
-    return `<div class="card need"><div class="chain"><span class="cn">${nd.icon} ${esc(L(nd))}</span><span class="bars l${l}" aria-hidden="true"><i></i><i></i><i></i></span><span class="cl">${esc(LVL[lang][l])}</span></div><p class="hint">${esc(L(A.why[nd.id]))}</p></div>`; }).join("");
+    return `<div class="card need"><div class="chain"><span class="cn">${ico(nd.id)} ${esc(L(nd))}</span><span class="bars l${l}" aria-hidden="true"><i></i><i></i><i></i></span><span class="cl">${esc(LVL[lang][l])}</span></div><p class="hint">${esc(L(A.why[nd.id]))}</p></div>`; }).join("");
 }
 function whoHTML(r, st) {
   const ok = st === "g";
@@ -377,7 +271,7 @@ function viewCrew() {
   return h + `</div>`;
 }
 function sectionHTML(s) {
-  let h = `<section class="sec" id="s-${s.id}"><h1><span aria-hidden="true">${s.icon}</span> ${esc(L(s.t))}</h1><p class="lead">${esc(L(s.lead))}</p>`;
+  let h = `<section class="sec" id="s-${s.id}"><h1>${ico(s.id)} ${esc(L(s.t))}</h1><p class="lead">${esc(L(s.lead))}</p>`;
   for (const p of s.parts) h += `<div class="card"><h2>${esc(L(p.h))}</h2><ul>${(p.li[lang] || p.li.en).map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>`;
   h += `<div class="src"><b>${t("sources")}</b> (${t("checked")} ${CHECKED})<ul>${s.src.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div></section>`;
   return h;
@@ -394,13 +288,13 @@ function qField(id) {
   return `<fieldset><legend>${esc(L(q))}</legend>${hint}${q.opts.map(o => `<label class="opt"><input type="radio" name="${q.id}" value="${o.v}"${store.ans[q.id] === o.v ? " checked" : ""}> ${esc(L(o))}</label>`).join("")}</fieldset>`;
 }
 function checkFormHTML() {
-  let h = `<div class="qroom"><img src="art/c-ylva.webp" alt="" style="width:56px;object-fit:contain;background:#f6efe2"><h2>${esc(t("householdH"))}</h2></div><p class="hint">${esc(t("householdSay"))}</p>`;
+  let h = `<div class="qroom"><img src="art/c-ylva.webp" alt="" style="width:56px;object-fit:contain;background:var(--color-paper)"><h2>${esc(t("householdH"))}</h2></div><p class="hint">${esc(t("householdSay"))}</p>`;
   h += HOUSEHOLD_Q.map(qField).join("");
-  for (const r of ROOMS) h += `<div class="qroom"><img src="art/room-${r.id}.webp" alt="" loading="lazy"><h2>${r.icon} ${esc(L(r.t))}</h2></div><p class="hint">${esc(L(r.lead))}</p>` + ROOM_Q[r.id].map(qField).join("");
-  return h + `<div class="actions"><button class="primary" type="submit">${esc(t("showGaps"))}</button><button type="button" id="resetBtn">🗑 ${esc(t("reset"))}</button></div>`;
+  for (const r of ROOMS) h += `<div class="qroom"><img src="art/room-${r.id}.webp" alt="" loading="lazy"><h2>${esc(L(r.t))}</h2></div><p class="hint">${esc(L(r.lead))}</p>` + ROOM_Q[r.id].map(qField).join("");
+  return h + `<div class="actions"><button class="primary" type="submit">${esc(t("showGaps"))}</button><button type="button" id="resetBtn">${ico("trash")}${esc(t("reset"))}</button></div>`;
 }
 function viewCheck() {
-  return `<h1>🏰 ${esc(t("walk"))}</h1><p class="lead">${esc(t("checkLead"))}</p><form id="qform">${checkFormHTML()}</form><section id="result" aria-live="polite"></section>`;
+  return `<h1>${ico("castle")} ${esc(t("walk"))}</h1><p class="lead">${esc(t("checkLead"))}</p><form id="qform">${checkFormHTML()}</form><section id="result" aria-live="polite"></section>`;
 }
 function verdictHTML() {
   const v = assess(store.ans).verdict;
@@ -409,12 +303,12 @@ function verdictHTML() {
 function chainsHTML() {
   const A = assess(store.ans);
   return `<div class="chains" role="list" aria-label="${esc(t("chainsH"))}">` + NEEDS.map(nd => { const l = A.lv[nd.id];
-    return `<a class="chain" role="listitem" href="#room/${nd.room}"><span class="cn"><span aria-hidden="true">${nd.icon}</span> ${esc(L(nd))}</span><span class="bars l${l}" aria-hidden="true"><i></i><i></i><i></i></span><span class="cl">${esc(LVL[lang][l])}</span></a>`; }).join("") + `</div>`;
+    return `<a class="chain" role="listitem" href="#room/${nd.room}"><span class="cn">${ico(nd.id)} ${esc(L(nd))}</span><span class="bars l${l}" aria-hidden="true"><i></i><i></i><i></i></span><span class="cl">${esc(LVL[lang][l])}</span></a>`; }).join("") + `</div>`;
 }
 function todoHTML(list) {
   store.done = store.done || {};
   return `<ul class="todos">` + list.map(x => { const r = ROOM[x.room], d = !!store.done[x.id];
-    return `<li class="todo ${x.s}${d ? " done" : ""}"><label><input type="checkbox" data-done="${x.id}"${d ? " checked" : ""}><span><span class="tag">${t(x.s.toUpperCase())} · ${r.icon} ${esc(L(r.t))}</span><span class="tt">${esc(x[lang] || x.en)}</span></span></label></li>`; }).join("") + `</ul>`;
+    return `<li class="todo ${x.s}${d ? " done" : ""}"><label><input type="checkbox" data-done="${x.id}"${d ? " checked" : ""}><span><span class="tag">${t(x.s.toUpperCase())} · ${ico(r.id)} ${esc(L(r.t))}</span><span class="tt">${esc(x[lang] || x.en)}</span></span></label></li>`; }).join("") + `</ul>`;
 }
 function resultHTML() {
   const list = gaps(store.ans), c = s => list.filter(x => x.s === s).length;
@@ -422,14 +316,14 @@ function resultHTML() {
   h += `<h2>${esc(t("capsH"))}</h2>` + capsHTML();
   h += `<h2>${esc(t("todoH"))}</h2><p class="hint noprint">${esc(t("todoHint"))}</p><div class="sum"><span class="chip">${t("R")}: ${c("r")}</span><span class="chip">${t("A")}: ${c("a")}</span></div>`;
   h += list.length ? todoHTML(list) : `<p>${esc(t("allok"))}</p>`;
-  h += `<div class="actions"><a class="btn primary" href="#errands">🛒 ${esc(t("errH"))} →</a><button type="button" onclick="window.print()">${esc(t("print"))}</button><a class="btn" href="#ready">${esc(t("ready"))} →</a><a class="btn" href="#power">${esc(L(SEC.power ? SEC.power.t : { en: "Power", de: "Strom" }))} →</a></div>`;
+  h += `<div class="actions"><a class="btn primary" href="#errands">${ico("cart")}${esc(t("errH"))}${ico("arrow")}</a><button type="button" onclick="window.print()">${esc(t("print"))}</button><a class="btn" href="#ready">${esc(t("ready"))} →</a><a class="btn" href="#power">${esc(L(SEC.power ? SEC.power.t : { en: "Power", de: "Strom" }))} →</a></div>`;
   return h;
 }
 function capsHTML() {
-  return `<ul class="caps">` + caps(store.ans).map(c => `<li class="${c.y ? "y" : "n"}"><span aria-hidden="true">${c.y ? "✓" : "✗"}</span><span class="sr">${c.y ? "OK" : (lang === "de" ? "Fehlt" : "Missing")}: </span>${esc(c[lang] || c.en)}</li>`).join("") + `</ul>`;
+  return `<ul class="caps">` + caps(store.ans).map(c => `<li class="${c.y ? "y" : "n"}"><span aria-hidden="true">${ico(c.y ? "check" : "x")}</span><span class="sr">${c.y ? "OK" : (lang === "de" ? "Fehlt" : "Missing")}: </span>${esc(c[lang] || c.en)}</li>`).join("") + `</ul>`;
 }
 function moveHTML() {
-  return `<details class="card noprint" id="move"><summary>📲 ${esc(t("moveH"))}</summary><p class="hint">${esc(t("moveLead"))}</p>
+  return `<details class="card noprint" id="move"><summary>${ico("phone")} ${esc(t("moveH"))}</summary><p class="hint">${esc(t("moveLead"))}</p>
     <div class="actions"><button type="button" id="mvCopy">${esc(t("copyCode"))}</button>${navigator.share ? `<button type="button" id="mvShare">${esc(t("shareCode"))}</button>` : ""}</div>
     <div class="field"><label for="mvIn">${esc(t("pasteHere"))}</label><textarea id="mvIn" rows="3" spellcheck="false" autocomplete="off"></textarea></div>
     <div class="actions"><button type="button" id="mvLoad">${esc(t("loadCode"))}</button></div><p class="hint" id="mvMsg" aria-live="polite"></p></details>`;
@@ -461,20 +355,20 @@ function wirePlace() {
 function viewErrands() {
   const list = gaps(store.ans), groups = errands(store.ans, list), now = new Date(), done = store.done || {};
   const hhmm = now.toLocaleTimeString(lang, { hour: "2-digit", minute: "2-digit" });
-  let h = `<h1>🛒 ${esc(t("errH"))}</h1><p class="lead">${esc(t("errLead"))}</p><p><b>${esc(t("nowIs"))}</b> ${esc(t("days7")[now.getDay()])}, ${esc(hhmm)}</p>`;
+  let h = `<h1>${ico("cart")} ${esc(t("errH"))}</h1><p class="lead">${esc(t("errLead"))}</p><p><b>${esc(t("nowIs"))}</b> ${esc(t("days7")[now.getDay()])}, ${esc(hhmm)}</p>`;
   h += `<div class="field noprint"><label for="placeIn">${esc(t("placeL"))}</label><input id="placeIn" type="text" autocomplete="postal-code" placeholder="${esc(t("placeP"))}" value="${esc(store.place || "")}"><p class="hint">${esc(t("placeH"))}</p></div>`;
   if (!list.length) return h + `<p>${esc(t("allok"))}</p>`;
   const next = list.filter(x => !done[x.id]).slice(0, 3);
   h += `<div class="card"><h2>${esc(t("nextH"))}</h2><ol>${next.map(x => `<li>${esc(x[lang] || x.en)}</li>`).join("")}</ol></div>`;
   for (const g of groups) {
     const o = openNow(g.store, now), st = g.store;
-    h += `<section class="card shop"><h2><span aria-hidden="true">${st.icon}</span> ${esc(L(st))}</h2>`;
+    h += `<section class="card shop"><h2>${ico(g.id === "home" ? "home" : g.id)} ${esc(L(st))}</h2>`;
     if (o !== null) h += `<p class="hint"><span class="open ${o ? "y" : "n"}">${esc(t(o ? "openYes" : "openNo"))}</span>${st.hint ? " · " + esc(L(st.hint)) : ""}</p>`;
     h += `<ul class="todos">` + g.items.map(x => `<li class="todo ${x.s}${done[x.id] ? " done" : ""}"><label><input type="checkbox" data-done="${x.id}"${done[x.id] ? " checked" : ""}><span class="tt">${esc(x[lang] || x.en)}</span></label></li>`).join("") + `</ul>`;
-    if (st.q) { const m = mapsLinks(L(st.q)); h += `<p class="noprint maps" data-q="${esc(L(st.q))}"><a class="btn mmain" href="${m.main}" target="_blank" rel="noopener">📍 ${esc(t("findNear"))}: ${esc(L(st.q))}</a></p>`; }
+    if (st.q) { const m = mapsLinks(L(st.q)); h += `<p class="noprint maps" data-q="${esc(L(st.q))}"><a class="btn mmain" href="${m.main}" target="_blank" rel="noopener">${ico("pin")}${esc(t("findNear"))}: ${esc(L(st.q))}</a></p>`; }
     h += `</section>`;
   }
-  h += `<p class="hint">${esc(t("hoursNote"))}</p><div class="actions"><button type="button" onclick="window.print()">${esc(t("print"))}</button><a class="btn" href="#plan">📜 ${esc(t("planH"))} →</a></div>`;
+  h += `<p class="hint">${esc(t("hoursNote"))}</p><div class="actions"><button type="button" onclick="window.print()">${esc(t("print"))}</button><a class="btn" href="#plan">${ico("scroll")}${esc(t("planH"))}${ico("arrow")}</a></div>`;
   return h;
 }
 function wireTodos(root) {
@@ -538,7 +432,19 @@ function render() {
   else if (SEC[r]) { app.innerHTML = backBtn() + sectionHTML(SEC[r]) + backBtn(); title += " · " + L(SEC[r].t); }
   else { app.innerHTML = viewHome(); title += " – " + t("hero"); document.getElementById("knockBtn").onclick = knock; }
   document.title = title;
+  const cur = r.startsWith("room/") || r === "crew" ? "" : r === "check" ? "check" : r === "plan" ? "plan" : r === "errands" ? "errands" : (SEC[r] || ["ready", "card", "all"].includes(r)) ? "-" : "";
+  document.getElementById("tabs").innerHTML = [["", "castle", "tabHome"], ["check", "door", "tabWalk"], ["plan", "scroll", "tabPlan"], ["errands", "cart", "tabErr"]]
+    .map(([h, i, k]) => `<a href="#${h}"${cur === h ? ' aria-current="page"' : ""}><span class="pill">${ico(i)}</span><span class="lbl">${esc(t(k))}</span></a>`).join("");
+  themeUI();
 }
+function themeUI() {
+  const day = store.theme === "day", b = document.getElementById("themeBtn");
+  document.documentElement.dataset.theme = day ? "day" : "";
+  if (!day) delete document.documentElement.dataset.theme;
+  b.innerHTML = ico(day ? "moon" : "sun"); b.setAttribute("aria-label", t(day ? "toNight" : "toDay")); b.title = t(day ? "toNight" : "toDay");
+  document.querySelector('meta[name="theme-color"]').content = day ? "#F7F2E9" : "#111827";
+}
+document.getElementById("themeBtn").onclick = () => { store.theme = store.theme === "day" ? "" : "day"; save(); themeUI(); };
 function wireCheck() {
   const f = document.getElementById("qform"), res = document.getElementById("result");
   const upd = e => { if (!e.target.name) return; setAns(e); save();
@@ -549,7 +455,7 @@ function wireCheck() {
   f.addEventListener("submit", e => { e.preventDefault(); res.dataset.shown = "1"; res.innerHTML = resultHTML(); res.scrollIntoView({ block: "start" }); res.querySelector("h2").setAttribute("tabindex", "-1"); res.querySelector("h2").focus({ preventScroll: true }); });
   if (store.shown) { res.dataset.shown = "1"; res.innerHTML = resultHTML(); }
   f.addEventListener("click", e => { const b = e.target.closest("#resetBtn"); if (!b) return;
-    if (!b.dataset.sure) { b.dataset.sure = "1"; b.textContent = "🗑 " + t("resetSure"); return; }
+    if (!b.dataset.sure) { b.dataset.sure = "1"; b.innerHTML = ico("trash") + esc(t("resetSure")); return; }
     store.ans = {}; store.card = {}; store.done = {}; store.shown = false; save();
     f.innerHTML = checkFormHTML(); res.innerHTML = ""; delete res.dataset.shown; window.scrollTo(0, 0);
     const m = document.createElement("p"); m.className = "hint"; m.setAttribute("role", "status"); m.textContent = t("resetDone"); f.prepend(m); });

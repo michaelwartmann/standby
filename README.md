@@ -18,6 +18,6 @@ English and German. Works offline after the first visit, installable on the home
 
 Not medical advice. Do a first-aid course. Sources are listed on every page (BBK, TAB report to the Bundestag, WHO, ERC, USDA, Berlin 2026 commission); the first-aid page is waiting for a review by DRK trainers.
 
-Files: `index.html` (shell, castle, check, calculator, card), `content.js` (all guidance, EN/DE), `quest.js` (rooms, visitors, crew, EN/DE), `plan.js` (questions and chain engine), `art/` (pictures made with Google Gemini, original characters), `sw.js` (offline), `manifest.webmanifest`, `icons/` (from the Gemini app icon).
+Files: `index.html` (shell, castle, check, calculator, card), `style.css` (look: same design language as the Sauna app, night by default with a day mode), `icons.js` (line icons), `fonts/` (DM Sans and Fraunces, SIL Open Font Licence), `content.js` (all guidance, EN/DE), `quest.js` (rooms, visitors, crew, EN/DE), `plan.js` (questions and chain engine), `art/` (pictures made with Google Gemini, original characters), `sw.js` (offline), `manifest.webmanifest`, `icons/` (from the Gemini app icon).
 
 MIT licence (see the repository's LICENSE).
